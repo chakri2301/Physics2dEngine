@@ -8,6 +8,7 @@
 void framebuffer_size_callback(GLFWwindow *window, int width, int height);
 void processInput(GLFWwindow *window, float dT, circle &s1);
 float prevTime = 0;
+float fpsCounter = 0;
 int main() {
   glfwInit();
   glfwWindowHint(GLFW_CONTEXT_VERSION_MAJOR, 3);
@@ -29,8 +30,9 @@ int main() {
   glfwSetFramebufferSizeCallback(window, framebuffer_size_callback);
 
   glClearColor(0.2f, 0.3f, 0.3f, 1.0f);
-
   circle s1(vec2(0, 0), 0.5);
+  circle s2(vec2(0.5, 0), 0.5);
+  circle s3(vec2(-0.5, 0), 0.5);
   // box b1(vec2(0, 0), vec2(2, 0.5));
   std::cout << "\'Q\' To Quit\n";
 
@@ -40,8 +42,20 @@ int main() {
     prevTime += delta;
     processInput(window, delta, s1);
     glClear(GL_COLOR_BUFFER_BIT);
-    s1.collide();
+    s1.edgeCollide();
+    s2.edgeCollide();
+    s3.edgeCollide();
+    s1.collide(s2);
+    s1.collide(s3);
+    s3.collide(s2);
     s1.Draw(delta);
+    s2.Draw(delta);
+    s3.Draw(delta);
+    fpsCounter += delta;
+    if (fpsCounter > 2) {
+      fpsCounter = 0;
+      std::cout << 1 / delta << "\n";
+    }
     // b1.Draw(delta);
     glfwSwapBuffers(window);
     glfwPollEvents();
@@ -50,7 +64,7 @@ int main() {
   return 0;
 }
 void framebuffer_size_callback(GLFWwindow *window, int width, int height) {
-   glViewport(0, 0, width, height);
+  glViewport(0, 0, width, height);
 }
 void processInput(GLFWwindow *window, float dT, circle &s1) {
   if (glfwGetKey(window, GLFW_KEY_Q) == GLFW_PRESS) {

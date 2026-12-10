@@ -1,14 +1,38 @@
 #include "../math/math.h"
 #include "./objects.h"
-void circle::collide() {
+#include <cmath>
+void circle::edgeCollide() {
   vec2 pos = getPosition();
-  vec2 scale =  getScale();
+  vec2 scale = getScale();
   scale = 0.5f * scale;
-  if (pos.x + scale.x > 1.0f || pos.x - scale.x < -1.0f) {
-    velocity.x *= -1;
+  if (pos.x + scale.x > 1.0f) {
+    velocity.x = -std::fabs(velocity.x);
   }
-  if (pos.y + scale.y > 1.0f || pos.y - scale.y < -1.0f) {
-    velocity.y *= -1;
+  if (pos.x - scale.x < -1.0f) {
+    velocity.x = std::fabs(velocity.x);
+  }
+  if (pos.y + scale.y > 1.0f) {
+      velocity.y = -std::fabs(velocity.y);
+  }
+  if (pos.y - scale.y < -1.0f) {
+    velocity.y = std::fabs(velocity.y);
+  }
+}
+void circle::collide(circle &c2) {
+  vec2 pos1 = getPosition();
+  vec2 pos2 = c2.getPosition();
+  float d = scaleX();
+  if ((pos1 - pos2).mag() <= d) {
+    vec2 collP = (0.5f * pos1 + 0.5f * pos2);
+    vec2 normal = (pos1 - pos2).unitVec();
+    vec2 p1 = collP + (d / 2) * normal;
+    setPosition(p1.x, p1.y);
+    vec2 p2 = collP - (d / 2) * normal;
+    c2.setPosition(p2.x, p2.y);
+    vec2 v1Normal = dot(velocity, normal) * normal;
+    vec2 v2Normal = dot(c2.velocity, normal) * normal;
+    velocity = (velocity - v1Normal) + v2Normal;
+    c2.velocity = (c2.velocity - v2Normal) + v1Normal;
   }
 }
 void circle::update(float dT) {

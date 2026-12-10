@@ -91,12 +91,18 @@ inline float randomFloat(float min, float max) {
 inline vec2 operator*(float mul, vec2 &v1) {
   return vec2(v1.x * mul, v1.y * mul);
 }
-inline vec2 &operator+=(vec2 &v,const vec2 &inc) {
+inline vec2 &operator+=(vec2 &v, const vec2 &inc) {
   v.x += inc.x;
   v.y += inc.y;
   return v;
 }
-inline vec2 operator+(const vec2 &inc,const vec2 &v) {
+inline vec2 operator+(const vec2 &inc, const vec2 &v) {
   return vec2(v.x + inc.x, v.y + inc.y);
+}
+inline vec2 operator-(const vec2 &v, const vec2 &inc) {
+  return vec2(v.x - inc.x, v.y - inc.y);
+}
+inline float dot(vec2 &v1, vec2 &v2) {
+  return v1.x * v2.x + v1.y * v2.y;
 }
 #endif

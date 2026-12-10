@@ -58,6 +58,10 @@ public:
     posAndScale.M[2] = xVal;
     posAndScale.M[5] = yVal;
   }
+  inline virtual void setPosition(vec2& pos) {
+    posAndScale.M[2] = pos.x;
+    posAndScale.M[5] = pos.y;
+  }
   inline matrix3 finalTransform() { return posAndScale * rotation; }
   inline virtual void setScale(float xScale, float yScale) {
     posAndScale.M[0] = xScale;
