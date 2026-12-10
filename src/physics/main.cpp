@@ -1,0 +1,5 @@
+class sphereCollider{
+    sphereCollider(){
+
+    }
+};
